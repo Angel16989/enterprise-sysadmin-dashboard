@@ -1,44 +1,48 @@
-# Enterprise System Administration Dashboard
+# Microsoft 365 Admin Dashboard
 
-Centralized platform for managing 250+ servers with automated operations and monitoring.
+A simple dashboard I created to help manage our office Microsoft 365 environment and practice PowerShell.
 
-## Live Demo
-🖥️ **[Admin Console](https://sysadmin.rasiktiwari.com)**
+## What It Does
+- � View all M365 users and their status
+- 📧 Check mailbox sizes and quotas
+- 🔐 Monitor sign-in activity
+- 📋 Generate basic reports
 
-*Demo environment with limited functionality*
+## Skills I Used
+- **PowerShell** - Learning to automate M365 tasks
+- **Microsoft 365 Admin Center** - User management
+- **HTML/CSS** - Simple web interface
+- **Excel** - For report generation
 
-## Key Features
-- ✅ Multi-platform server management (Windows/Linux/macOS)
-- ✅ Automated patch management with rollback
-- ✅ Real-time system monitoring & alerts
-- ✅ Active Directory integration
-- ✅ Network device configuration
-- ✅ Backup orchestration
+## PowerShell Scripts I Created
+```powershell
+# Get all users and their mailbox info
+Get-Mailbox | Select DisplayName, PrimarySmtpAddress, ProhibitSendQuota
 
-## Tech Stack
-- **Automation:** PowerShell Core, Ansible
-- **Monitoring:** Nagios, Zabbix
-- **Containerization:** Docker, Kubernetes
-- **Directory:** Active Directory, LDAP
-- **Cloud:** Multi-cloud management
+# Check users who haven't signed in recently
+Get-AzureADUser | Where-Object {$_.SignInActivity.LastSignInDateTime -lt (Get-Date).AddDays(-30)}
 
-## Operational Metrics
-- **250+** servers managed
-- **99.7%** system uptime
-- **45%** reduction in manual tasks
-- **60%** faster incident resolution
+# Export user report to CSV
+Get-MsolUser | Export-Csv -Path "UserReport.csv"
+```
 
-## Business Impact
-- $180,000 annual savings through automation
-- Zero critical system failures (18 months)
-- 30% improvement in team productivity
-- SOX and HIPAA compliance maintained
+## What I Learned
+- Basic PowerShell commands for M365
+- How to connect to Microsoft Graph
+- User management best practices
+- Simple automation techniques
 
-## Advanced Features
-- Predictive analytics for capacity planning
-- Automated disaster recovery workflows
-- ML-based performance optimization
-- One-click failover capabilities
+## Current Features
+- ✅ User list with basic info
+- ✅ Mailbox size reporting
+- ✅ Last login tracking
+- ✅ Export to Excel functionality
+
+## Future Plans
+- Learn more advanced PowerShell
+- Add license management
+- Integrate with Teams reporting
+- Improve the user interface
 
 ---
-*Built by Rasik Tiwari - Systems Administration Professional*
+*This project helped me learn PowerShell and M365 administration while solving real workplace challenges.*
